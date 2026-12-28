@@ -3,6 +3,7 @@
 オープンなラジコンローバーの機械 CAD を開発するプロジェクト。制御ソフトウェアは別リポジトリで公開する。
 
 ![OpenDIYRover の全体イメージ](rover_overview.png)
+![OpenDIYRover の制作例](rover_photo.JPG)
 
 ## ライセンス
 

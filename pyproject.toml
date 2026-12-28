@@ -1,0 +1,15 @@
+[project]
+name = "opendiyrover"
+version = "0.1.0"
+description = "Mechanical CAD models for the OpenDIYRover project"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Kazuki UMEMOTO", email = "64949252+UmemotoCtrl@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<=3.15.2"
+dependencies = ["build123d==0.15.0"]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"

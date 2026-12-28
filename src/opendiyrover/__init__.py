@@ -1,0 +1,1 @@
+"""OpenDIYRover mechanical CAD project."""

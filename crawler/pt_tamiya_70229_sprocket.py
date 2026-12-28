@@ -21,7 +21,7 @@ MOUNTING_HOLE_PCD = 17.0
 MOUNTING_HOLE_COUNT = 8
 
 # 歯・リム・ウェブの寸法と止まり穴の深さは暫定値。
-# 大径スプロケットの 70100 DAE を参照して単純化した。
+# 別型番の 70100 スプロケットの寸法を参考に、基本図形から概略形状を作成した。
 AXLE_BORE_DEPTH = 6.4
 CAP_SEAT_Z = -2.91
 CAP_WEB_INNER_RADIUS = 4.2

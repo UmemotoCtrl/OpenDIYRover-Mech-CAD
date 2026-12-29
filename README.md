@@ -1,9 +1,21 @@
 # OpenDIYRover
 
-オープンなラジコンローバーの機械 CAD を開発するプロジェクト。制御ソフトウェアは別リポジトリで公開する。
+オープンなラジコンローバーの機械 CAD を開発するプロジェクト。ファームウェアは [OpenDIYRover-Code](https://github.com/UmemotoCtrl/OpenDIYRover-Code) で公開している。
 
 ![OpenDIYRover の全体イメージ](rover_overview.png)
 ![OpenDIYRover の制作例](rover_photo.JPG)
+
+## はじめに
+
+全体の形状は [全体組立 STEP](as_rover_layout.step)、三面図は [SVG](rover_layout.svg) または [DXF](rover_layout.dxf) で確認できる。各 STEP は対応する Python スクリプトから生成する。
+
+製作に必要な部品と数量は、1台分を対象にした次の部品表を参照する。
+
+- [足回り部品表](crawler/BOM.md)：左右クローラ、駆動部、締結部品
+- [車体部品表](body/BOM.md)：車体フレーム、バッテリーホルダー、締結部品
+- [上部マウント部品表](top_mount/BOM.md)：H フレーム、電装品、締結部品
+
+市販部品の一部は配置検討用の簡略モデルであり、寸法や締結方法に実物確認が必要な箇所がある。各部品表の確認事項も参照する。
 
 ## ライセンス
 
@@ -27,12 +39,6 @@
   * 代替候補 70237、70100 (微妙にスプロケット形状が違うかも)
 * Makita CXT 10.8 V系スライド式バッテリー BL1015 A-59841
   * Makita 644813-5 バッテリーターミナル
-
-## 目標仕様
-* スマホ操作
-* Webサーバ、カメラ・音声・操作UI。API経由？
-* 左右独立クローラ
-* 3Dプリンタ部材主体
 
 ## 開発ツール
 * uv
@@ -86,7 +92,7 @@ AI エージェント向けの Python 実行方法、寸法・座標の扱い、
 
 ### 車体と上部搭載部
 
-車体フレーム、クローラ連結部、バッテリーとホルダーの CAD は [body/](body/) に、H フレーム、カメラ、スピーカー、スイッチ、サーボドライバの CAD・参照データは [top_mount/](top_mount/) にまとめる。車体フレームの単体 STEP は `uv run body/pt_pr_four_point_frame.py --output-dir <出力先>` で生成する。
+車体フレーム、クローラ連結部、バッテリーとホルダーの CAD は [body/](body/) に、H フレーム、カメラ、スピーカー、スイッチ、サーボドライバの CAD・参照データは [top_mount/](top_mount/) にまとめる。車体フレームの水平・傾斜フレームの単体 STEP は `uv run body/pt_pr_four_point_frame.py --output-dir <出力先>` で生成する。
 
 クローラ連結ブリッジの単体 STEP は `uv run body/as_body.py --bridge-only --output-dir <出力先>` で生成する。H フレーム単体は `uv run top_mount/pt_pr_h_frame.py` で生成し、単体座標を使用する。
 
@@ -94,4 +100,4 @@ AI エージェント向けの Python 実行方法、寸法・座標の扱い、
 
 ### 組立
 
-車体組立は `uv run body/as_body.py`、上部搭載部の組立は `uv run top_mount/as_top_mount.py`、左右クローラ組立は `uv run crawler/as_crawlers.py` でそれぞれ STEP を生成する。全体組立は `uv run as_rover_layout.py` で3つの組立から生成する。各組立は全体配置と同じ車体座標を用いる。車体組立にはバッテリーとホルダーを含み、クローラ本体は含まない。サーボドライバは上部マウントに固定する。配線は各自で空中配線する。バッテリーの極性はターミナルの「＋」表示を確認する。
+車体組立は `uv run body/as_body.py`、上部搭載部の組立は `uv run top_mount/as_top_mount.py`、左右クローラ組立は `uv run crawler/as_crawlers.py` でそれぞれ STEP を生成する。全体組立は `uv run as_rover_layout.py` で3つの組立から生成する。全体組立では `as_rover_layout.step` と配置図 `rover_layout.svg`・`rover_layout.dxf` を出力する。各組立は全体配置と同じ車体座標を用いる。車体組立にはバッテリーとホルダーを含み、クローラ本体は含まない。サーボドライバは上部マウントに固定する。配線は本プロジェクトでは無考慮状態。バッテリーの極性はターミナルの「＋」表示で確認し、逆接続に注意する。

@@ -125,6 +125,8 @@ def build_horizontal_frame():
     )
     frame = frame.cut(corner - round_keep).solid()
     frame = add_x_brace(frame, -16.0, 44.95, hole_z)
+    # 前側横桟の端面をホルダー前端 Y=53.45 に合わせる。
+    frame = frame.cut(Pos(0, 54.2, hole_z) * Box(52.0, 1.5, BAR_SIZE + 2)).solid()
     # 筋交い追加後に再加工し、上面から 90 度の皿座を設ける。
     cutters = []
     for x, y in HOLDER_HOLES:
